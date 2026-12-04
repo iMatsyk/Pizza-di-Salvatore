@@ -104,10 +104,9 @@ div[aria-hidden="true"]>span{display:none!important}
 <p class="hero-txt" style="margin: 0; max-width: 560px; font-size: 19px; color: #d6d1c5">{{t.heroText}}</p>
 <div class="hero-cta" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 10px">
 <button type="button" onClick="{{openBook}}" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #b5332a; color: #fff7e8; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; cursor: pointer">{{t.ctaBook}}</button>
-<a href="#menu" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; border: 2px solid #f1ede3; color: #f1ede3; text-decoration: none; font-weight: 800; font-size: 17px">{{t.ctaMenu}}</a>
-<a href="tel:+38268767089" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; background: #e8c547; color: #1b1d1c; text-decoration: none; font-weight: 800; font-size: 17px">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
-{{t.ctaDelivery}}</a>
+<a href="#menu" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; background: #e8c547; color: #1b1d1c; text-decoration: none; font-weight: 800; font-size: 17px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"></path></svg>
+{{t.ctaMenu}}</a>
 </div>
 <div class="hero-route" style="width: 100%; max-width: 460px; margin-top: 18px; display: flex; align-items: flex-end; gap: 12px">
 <svg viewBox="0 0 360 90" style="flex: 1 1 auto; min-width: 0; height: auto" fill="none" stroke="#f1ede3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -444,7 +443,7 @@ class Component extends DCLogic {
         heroKicker: 'Real Neapolitan pizza in Tivat',
         heroTitle: 'A slice of Naples on Palih boraca',
         heroText: 'Soft, blistered crust, San Marzano tomatoes, fior di latte and fresh basil. Baked to order: stay at a marble table with us or have it delivered.',
-        ctaMenu: 'Open the menu', ctaBook: 'Book a table',
+        ctaMenu: 'Menu & order', ctaBook: 'Book a table',
         delSite: 'Order on the website', cartBtn: 'Your order', cartTitle: 'Your order', cartEmpty: 'Your order is empty.', total: 'Total', checkout: 'Checkout', back: 'Back to order', modeDelivery: 'Delivery', modePickup: 'Pickup', fName: 'Name', fPhone: 'Phone', fAddr: 'Delivery address', fAddrPh: 'Street, number, floor', fTime: 'When', fTimePh: 'As soon as possible', fComment: 'Comment', fCommentPh: 'Intercom, change, wishes…', sendOrder: 'Send order on WhatsApp', orderNote: 'Opens WhatsApp with the order ready. We confirm every order by message.', errReq: 'Please enter your name and phone.', errAddr: 'Please enter the delivery address.', errMin: 'Delivery is available for orders from €10.', formHead: 'Delivery details', size: 'cm', ctaDelivery: 'Order delivery',
         bookTitle: 'Book a table', bookName: 'Name', bookDate: 'Date', bookTime: 'Time', bookGuests: 'Guests', bookSend: 'Send on WhatsApp', bookNote: 'Opens WhatsApp with your request ready to send.',
         menuTitle: 'Menu', menuHint: 'Tap a section to open it, then + to add to your order',
@@ -461,7 +460,7 @@ class Component extends DCLogic {
         heroKicker: 'Настоящая неаполитанская пицца в Тивате',
         heroTitle: 'Кусочек Неаполя на Palih boraca',
         heroText: 'Мягкий борт с подпалинами, томаты San Marzano, fior di latte и свежий базилик. Печём под заказ: оставайтесь у нас за мраморным столиком или закажите доставку.',
-        ctaMenu: 'Открыть меню', ctaBook: 'Забронировать стол',
+        ctaMenu: 'Меню и заказ', ctaBook: 'Забронировать стол',
         delSite: 'Заказать на сайте', cartBtn: 'Заказ', cartTitle: 'Ваш заказ', cartEmpty: 'Заказ пока пуст.', total: 'Итого', checkout: 'Оформить заказ', back: 'Назад к заказу', modeDelivery: 'Доставка', modePickup: 'Самовывоз', fName: 'Имя', fPhone: 'Телефон', fAddr: 'Адрес доставки', fAddrPh: 'Улица, дом, этаж', fTime: 'Когда', fTimePh: 'Как можно скорее', fComment: 'Комментарий', fCommentPh: 'Домофон, сдача, пожелания…', sendOrder: 'Отправить заказ в WhatsApp', orderNote: 'Откроется WhatsApp с готовым заказом. Мы подтвердим каждый заказ сообщением.', errReq: 'Укажите имя и телефон.', errAddr: 'Укажите адрес доставки.', errMin: 'Доставка доступна при заказе от 10 €.', formHead: 'Данные для заказа', size: 'см', ctaDelivery: 'Заказать доставку',
         bookTitle: 'Бронь столика', bookName: 'Имя', bookDate: 'Дата', bookTime: 'Время', bookGuests: 'Гостей', bookSend: 'Написать в WhatsApp', bookNote: 'Откроется WhatsApp с готовым сообщением.',
         menuTitle: 'Меню', menuHint: 'Откройте раздел и нажмите +, чтобы добавить в заказ',
@@ -478,7 +477,7 @@ class Component extends DCLogic {
         heroKicker: 'Prava napolitanska pica u Tivtu',
         heroTitle: 'Komad Napulja u ulici Palih boraca',
         heroText: 'Mekana ivica sa mjehurićima, San Marzano paradajz, fior di latte i svježi bosiljak. Pečemo po narudžbini: uživajte kod nas za mermernim stolom ili naručite dostavu.',
-        ctaMenu: 'Otvori meni', ctaBook: 'Rezerviši sto',
+        ctaMenu: 'Meni i narudžbina', ctaBook: 'Rezerviši sto',
         delSite: 'Naruči na sajtu', cartBtn: 'Narudžbina', cartTitle: 'Vaša narudžbina', cartEmpty: 'Narudžbina je prazna.', total: 'Ukupno', checkout: 'Završi narudžbinu', back: 'Nazad na narudžbinu', modeDelivery: 'Dostava', modePickup: 'Preuzimanje', fName: 'Ime', fPhone: 'Telefon', fAddr: 'Adresa za dostavu', fAddrPh: 'Ulica, broj, sprat', fTime: 'Kada', fTimePh: 'Što prije', fComment: 'Napomena', fCommentPh: 'Interfon, kusur, želje…', sendOrder: 'Pošalji narudžbinu na WhatsApp', orderNote: 'Otvara se WhatsApp sa spremnom narudžbinom. Svaku narudžbinu potvrđujemo porukom.', errReq: 'Unesite ime i telefon.', errAddr: 'Unesite adresu za dostavu.', errMin: 'Dostava je dostupna za narudžbine od 10 €.', formHead: 'Podaci za narudžbinu', size: 'cm', ctaDelivery: 'Naruči dostavu',
         bookTitle: 'Rezervacija stola', bookName: 'Ime', bookDate: 'Datum', bookTime: 'Vrijeme', bookGuests: 'Gostiju', bookSend: 'Pošalji na WhatsApp', bookNote: 'Otvara se WhatsApp sa spremnom porukom.',
         menuTitle: 'Meni', menuHint: 'Otvorite kategoriju i dodirnite + da dodate u narudžbinu',
@@ -495,7 +494,7 @@ class Component extends DCLogic {
         heroKicker: 'Vera pizza napoletana a Tivat',
         heroTitle: 'Un pezzo di Napoli in Palih boraca',
         heroText: 'Cornicione morbido e leopardato, pomodoro San Marzano, fior di latte e basilico fresco. La sforniamo al momento: gustala da noi a un tavolo di marmo o ordinala a domicilio.',
-        ctaMenu: 'Apri il menù', ctaBook: 'Prenota un tavolo',
+        ctaMenu: 'Menù e ordine', ctaBook: 'Prenota un tavolo',
         delSite: 'Ordina sul sito', cartBtn: 'Ordine', cartTitle: 'Il tuo ordine', cartEmpty: 'L\u2019ordine è vuoto.', total: 'Totale', checkout: 'Completa l\u2019ordine', back: 'Torna all\u2019ordine', modeDelivery: 'Consegna', modePickup: 'Ritiro', fName: 'Nome', fPhone: 'Telefono', fAddr: 'Indirizzo di consegna', fAddrPh: 'Via, numero, piano', fTime: 'Quando', fTimePh: 'Il prima possibile', fComment: 'Note', fCommentPh: 'Citofono, resto, richieste…', sendOrder: 'Invia l\u2019ordine su WhatsApp', orderNote: 'Si apre WhatsApp con l\u2019ordine pronto. Confermiamo ogni ordine con un messaggio.', errReq: 'Inserisci nome e telefono.', errAddr: 'Inserisci l\u2019indirizzo di consegna.', errMin: 'La consegna è disponibile per ordini da 10 €.', formHead: 'Dati per l\u2019ordine', size: 'cm', ctaDelivery: 'Ordina a domicilio',
         bookTitle: 'Prenota un tavolo', bookName: 'Nome', bookDate: 'Data', bookTime: 'Ora', bookGuests: 'Persone', bookSend: 'Scrivi su WhatsApp', bookNote: 'Si apre WhatsApp con il messaggio già pronto.',
         menuTitle: 'Menù', menuHint: 'Apri una sezione e tocca + per aggiungere all\u2019ordine',
