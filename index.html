@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -435,7 +435,7 @@ class Component extends DCLogic {
     this.state = { lang: null, open: -1, bookOpen: false, cart: {}, cartOpen: false, step: 'cart', mode: 'delivery', err: '' };
   }
   renderVals() {
-    var lang = this.state.lang || this.props.startLang || 'ru';
+    var lang = this.state.lang || this.props.startLang || 'en';
     var self = this;
     var T = {
       en: {
@@ -725,7 +725,7 @@ class Component extends DCLogic {
 (function () {
   var tpl = document.getElementById('tpl');
   var mount = document.getElementById('app');
-  var comp = new Component({ startLang: 'ru' });
+  var comp = new Component({ startLang: 'en' });
   function get(path, scope) {
     var parts = path.trim().split('.'), v;
     for (var i = scope.length - 1; i >= 0; i--) { if (scope[i] && parts[0] in scope[i]) { v = scope[i]; break; } }
@@ -783,7 +783,7 @@ class Component extends DCLogic {
     var oc = Array.prototype.slice.call(mount.childNodes), nc = Array.prototype.slice.call(frag.childNodes);
     for (var i = 0; i < nc.length; i++) patch(mount, oc[i], nc[i]);
     for (i = nc.length; i < oc.length; i++) mount.removeChild(oc[i]);
-    var lang = comp.state.lang || 'ru'; document.documentElement.lang = lang === 'me' ? 'sr-Latn-ME' : lang;
+    var lang = comp.state.lang || 'en'; document.documentElement.lang = lang === 'me' ? 'sr-Latn-ME' : lang;
   }
   comp.__render = render;
   render();
