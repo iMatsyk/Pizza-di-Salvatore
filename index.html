@@ -10,7 +10,15 @@
 <style>
 body{margin:0;background:#1b1d1c}
 a{color:#f1ede3}a:hover{color:#e8c547}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#e8c547}
+.fl input,.fl textarea{min-height:46px;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(241,237,227,0.5);background:#1b1d1c;color:#f1ede3;font-family:'Nunito',sans-serif;font-size:16px;text-transform:none;letter-spacing:0;resize:vertical}
+.fl input::placeholder,.fl textarea::placeholder{color:#8f8a80}
 @media (max-width: 640px){
+.it-row{flex-wrap:wrap}
+.it-pr{width:100%}
+.szh{width:104px!important}
+.cat-t{font-size:32px!important;line-height:1!important}
+.cat-n{display:none}
 .hd-in{padding:10px 16px!important;gap:10px!important}
 .hd-nav{display:none!important}
 .hd-tools{width:100%;justify-content:space-between;flex-wrap:nowrap!important}
@@ -127,10 +135,10 @@ div[aria-hidden="true"]>span{display:none!important}
 <button type="button" onClick="{{c.toggle}}" aria-expanded="{{c.expanded}}" style="width: 100%; min-height: 88px; display: flex; align-items: center; gap: 18px; padding: 16px 24px; border: 0; background: transparent; color: #f1ede3; cursor: pointer; text-align: left; font-family: 'Nunito', sans-serif">
 <span style="flex: none; width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{c.dot}}; color: #fff7e8; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 30px">{{c.num}}</span>
 <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.15">
-<span style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 40px; letter-spacing: 1px">{{c.title}}</span>
+<span class="cat-t" style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 40px; letter-spacing: 1px">{{c.title}}</span>
 <span style="font-size: 14px; color: #c9c4b8">{{c.note}}</span>
 </span>
-<span style="flex: none; font-size: 14px; font-weight: 700; color: #c9c4b8">{{c.count}}</span>
+<span class="cat-n" style="flex: none; font-size: 14px; font-weight: 700; color: #c9c4b8">{{c.count}}</span>
 <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #f1ede3; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; line-height: 1; transform: rotate({{c.rot}}); transition: transform 0.45s ease">+</span>
 </button>
 <div aria-hidden="{{c.hidden}}" style="display: grid; grid-template-rows: {{c.rows}}; transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1)">
@@ -138,12 +146,12 @@ div[aria-hidden="true"]>span{display:none!important}
 <div style="padding: 4px 24px 22px; border-top: 1px dashed rgba(241,237,227,0.3); opacity: {{c.op}}; transform: translateY({{c.ty}}); visibility: {{c.vis}}; transition: opacity 0.35s ease {{c.delay}}, transform 0.45s ease {{c.delay}}, visibility 0s linear {{c.visDelay}}">
 <sc-if value="{{c.sizes}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; justify-content: flex-end; gap: 0; padding: 12px 0 4px; font-family: 'Caveat', cursive; font-size: 20px; color: #e8c547">
-<span style="width: 84px; text-align: right">25 cm</span>
-<span style="width: 84px; text-align: right">35 cm</span>
+<span class="szh" style="width: 112px; text-align: center">25 cm</span>
+<span class="szh" style="width: 112px; text-align: center">35 cm</span>
 </div>
 </sc-if>
 <sc-for list="{{c.items}}" as="it" hint-placeholder-count="4">
-<div style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px dashed rgba(241,237,227,0.2)">
+<div class="it-row" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px dashed rgba(241,237,227,0.2)">
 <div style="flex: 1 1 auto; min-width: 0">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
 <span style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 32px; line-height: 1.05; letter-spacing: 0.5px">{{it.name}}</span>
@@ -152,11 +160,22 @@ div[aria-hidden="true"]>span{display:none!important}
 <sc-if value="{{it.desc}}" hint-placeholder-val="{{true}}"><p style="margin: 2px 0 0; font-size: 15px; color: #d6d1c5; line-height: 1.5">{{it.desc}}</p></sc-if>
 </div>
 <sc-if value="{{it.priced}}" hint-placeholder-val="{{true}}">
-<div style="flex: none; display: flex; padding-top: 6px; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 30px; line-height: 1">
+<div class="it-pr" style="flex: none; display: flex; align-items: center; justify-content: flex-end; padding-top: 2px">
 <sc-if value="{{c.sizes}}" hint-placeholder-val="{{true}}">
-<span style="width: 84px; text-align: right; color: {{it.p1color}}">{{it.p1}}</span>
+<sc-if value="{{it.has1}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{it.add1}}" aria-label="{{it.lbl1}}" style="min-width: 104px; height: 42px; margin-left: 8px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px 0 12px; border: 1.5px solid rgba(241,237,227,0.55); border-radius: 999px; background: transparent; color: #f1ede3; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; line-height: 1; cursor: pointer">
+<span>{{it.p1}}</span>
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{it.b1}}; color: #fff7e8; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800">{{it.m1}}</span>
+</button>
 </sc-if>
-<span style="width: 84px; text-align: right; color: #f1ede3">{{it.p2}}</span>
+<sc-if value="{{it.no1}}" hint-placeholder-val="{{false}}">
+<span style="width: 104px; margin-left: 8px; text-align: center; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; color: #8f8a80">—</span>
+</sc-if>
+</sc-if>
+<button type="button" onClick="{{it.add2}}" aria-label="{{it.lbl2}}" style="min-width: 104px; height: 42px; margin-left: 8px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px 0 12px; border: 1.5px solid rgba(241,237,227,0.55); border-radius: 999px; background: transparent; color: #f1ede3; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; line-height: 1; cursor: pointer">
+<span>{{it.p2}}</span>
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{it.b2}}; color: #fff7e8; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800">{{it.m2}}</span>
+</button>
 </div>
 </sc-if>
 </div>
@@ -207,7 +226,9 @@ div[aria-hidden="true"]>span{display:none!important}
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 068 767 089
 </a>
-<a href="https://glovoapp.com/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 26px; border-radius: 999px; border: 2px solid #fff7e8; color: #fff7e8; text-decoration: none; font-weight: 800; font-size: 16px">{{t.delGlovo}}</a>
+<a href="#menu" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; border: 2px solid #fff7e8; color: #fff7e8; text-decoration: none; font-weight: 800; font-size: 16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"></path></svg>
+{{t.delSite}}</a>
 </div>
 </div>
 </section>
@@ -278,6 +299,84 @@ div[aria-hidden="true"]>span{display:none!important}
 </div>
 </footer>
 
+
+<!-- CART BAR -->
+<sc-if value="{{cartBar}}" hint-placeholder-val="{{false}}">
+<div style="position: fixed; left: 0; right: 0; bottom: 18px; z-index: 40; display: flex; justify-content: center; padding: 0 16px; pointer-events: none">
+<button type="button" onClick="{{openCart}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 14px; height: 60px; padding: 0 10px 0 22px; border: 2px solid #f1ede3; border-radius: 999px; background: #b5332a; color: #fff7e8; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.45)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6.2"></path></svg>
+<span>{{t.cartBtn}} · {{cartCount}}</span>
+<span style="height: 42px; padding: 0 16px; border-radius: 999px; background: #fff7e8; color: #8e241d; display: inline-flex; align-items: center">{{cartTotal}}</span>
+</button>
+</div>
+</sc-if>
+
+<!-- CART -->
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{false}}">
+<div role="dialog" aria-modal="true" aria-label="{{t.cartTitle}}" style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px">
+<div onClick="{{closeCart}}" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(10,11,10,0.72)"></div>
+<div class="ck" style="position: relative; z-index: 1; width: 100%; max-width: 460px; max-height: calc(100vh - 32px); overflow-y: auto; background: #232624; border: 2px solid rgba(241,237,227,0.75); border-radius: 18px; padding: 22px 22px 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.6)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 40px; line-height: 1">{{cartHead}}</span>
+<button type="button" onClick="{{closeCart}}" aria-label="Close" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(241,237,227,0.6); background: transparent; color: #f1ede3; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+
+<sc-if value="{{stepCart}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 6px 0; color: #c9c4b8">{{t.cartEmpty}}</p>
+</sc-if>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgba(241,237,227,0.25)">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.2">
+<span style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 28px">{{ln.name}}</span>
+<span style="font-size: 13px; color: #c9c4b8">{{ln.sub}}</span>
+</div>
+<div style="flex: none; display: inline-flex; align-items: center; gap: 8px">
+<button type="button" onClick="{{ln.dec}}" aria-label="−" style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(241,237,227,0.6); background: transparent; color: #f1ede3; font-size: 20px; line-height: 1; cursor: pointer">−</button>
+<span style="min-width: 18px; text-align: center; font-weight: 800">{{ln.qty}}</span>
+<button type="button" onClick="{{ln.inc}}" aria-label="+" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: #b5332a; color: #fff7e8; font-size: 20px; line-height: 1; cursor: pointer">+</button>
+</div>
+<span style="flex: none; width: 64px; text-align: right; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 26px">{{ln.sum}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px">
+<span style="font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; color: #e8c547">{{t.total}}</span>
+<span style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 40px">{{cartTotal}}</span>
+</div>
+<sc-if value="{{cartFull}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{goForm}}" style="height: 54px; border: 0; border-radius: 999px; background: #b5332a; color: #fff7e8; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; cursor: pointer">{{t.checkout}}</button>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{stepForm}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border: 1.5px solid rgba(241,237,227,0.5); border-radius: 999px">
+<button type="button" onClick="{{setDelivery}}" aria-pressed="{{isDelivery}}" style="height: 42px; border: 0; border-radius: 999px; background: {{bgDel}}; color: {{fgDel}}; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer">{{t.modeDelivery}}</button>
+<button type="button" onClick="{{setPickup}}" aria-pressed="{{isPickup}}" style="height: 42px; border: 0; border-radius: 999px; background: {{bgPick}}; color: {{fgPick}}; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer">{{t.modePickup}}</button>
+</div>
+<label class="fl">{{t.fName}} *<input name="oname" type="text" autocomplete="name"></label>
+<label class="fl">{{t.fPhone}} *<input name="ophone" type="tel" autocomplete="tel" placeholder="+382 6_ ___ ___"></label>
+<sc-if value="{{needAddr}}" hint-placeholder-val="{{true}}">
+<label class="fl">{{t.fAddr}} *<input name="oaddr" type="text" autocomplete="street-address" placeholder="{{t.fAddrPh}}"></label>
+</sc-if>
+<label class="fl">{{t.fTime}}<input name="otime" type="text" placeholder="{{t.fTimePh}}"></label>
+<label class="fl">{{t.fComment}}<textarea name="ocomment" rows="2" placeholder="{{t.fCommentPh}}"></textarea></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; color: #e8c547">{{t.total}} · {{cartCount}}</span>
+<span style="font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 36px">{{cartTotal}}</span>
+</div>
+<sc-if value="{{orderErr}}" hint-placeholder-val="{{false}}">
+<p role="alert" style="margin: 0; padding: 10px 14px; border-radius: 10px; background: rgba(181,51,42,0.25); color: #ffd9d4; font-size: 14px">{{orderErr}}</p>
+</sc-if>
+<button type="button" onClick="{{sendOrder}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border: 0; border-radius: 999px; background: #4f9a5c; color: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; cursor: pointer">{{t.sendOrder}}</button>
+<p style="margin: 0; font-size: 13px; color: #c9c4b8; text-align: center">{{t.orderNote}}</p>
+<button type="button" onClick="{{goCart}}" style="align-self: center; height: 36px; padding: 0 14px; border: 0; background: transparent; color: #e8c547; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer">← {{t.back}}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
 <!-- BOOKING -->
 <sc-if value="{{bookOpen}}" hint-placeholder-val="{{false}}">
 <div role="dialog" aria-modal="true" aria-label="{{t.ctaBook}}" style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px">
@@ -319,7 +418,7 @@ class DCLogic {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: null, open: -1, bookOpen: false };
+    this.state = { lang: null, open: -1, bookOpen: false, cart: {}, cartOpen: false, step: 'cart', mode: 'delivery', err: '' };
   }
   renderVals() {
     var lang = this.state.lang || this.props.startLang || 'ru';
@@ -330,13 +429,13 @@ class Component extends DCLogic {
         heroKicker: 'Real Neapolitan pizza in Tivat',
         heroTitle: 'A slice of Naples on Palih boraca',
         heroText: 'Soft, blistered crust, San Marzano tomatoes, fior di latte and fresh basil. Baked to order: stay at a marble table with us or have it delivered.',
-        ctaMenu: 'Open the menu', ctaBook: 'Book a table', ctaDelivery: 'Order delivery',
+        ctaMenu: 'Open the menu', ctaBook: 'Book a table',
+        delSite: 'Order on the website', cartBtn: 'Your order', cartTitle: 'Your order', cartEmpty: 'Your order is empty.', total: 'Total', checkout: 'Checkout', back: 'Back to order', modeDelivery: 'Delivery', modePickup: 'Pickup', fName: 'Name', fPhone: 'Phone', fAddr: 'Delivery address', fAddrPh: 'Street, number, floor', fTime: 'When', fTimePh: 'As soon as possible', fComment: 'Comment', fCommentPh: 'Intercom, change, wishes…', sendOrder: 'Send order on WhatsApp', orderNote: 'Opens WhatsApp with the order ready. We confirm every order by message.', errReq: 'Please enter your name and phone.', errAddr: 'Please enter the delivery address.', errMin: 'Delivery is available for orders from €10.', formHead: 'Delivery details', size: 'cm', ctaDelivery: 'Order delivery',
         bookTitle: 'Book a table', bookName: 'Name', bookDate: 'Date', bookTime: 'Time', bookGuests: 'Guests', bookSend: 'Send on WhatsApp', bookNote: 'Opens WhatsApp with your request ready to send.',
-        menuTitle: 'Menu', menuHint: 'Tap a section to open it',
+        menuTitle: 'Menu', menuHint: 'Tap a section to open it, then + to add to your order',
         galleryTitle: 'Fresh from the oven',
         delTitle: 'Delivery every day, 13:00–21:00',
-        delText: 'Call us and we will bring your pizza hot to your door. Delivery for orders over €10.',
-        delGlovo: 'Order on Glovo',
+        delText: 'Pick your favourites in the menu and send the order from the website, or just call us. Delivery for orders over €10.',
         visitTitle: 'Come by',
         lblAddress: 'Address', address: 'Palih boraca 28, Tivat 85320, Montenegro',
         lblHours: 'Hours', hours: 'Every day 10:00 – 23:00', hoursDel: 'Delivery 13:00 – 21:00',
@@ -347,13 +446,13 @@ class Component extends DCLogic {
         heroKicker: 'Настоящая неаполитанская пицца в Тивате',
         heroTitle: 'Кусочек Неаполя на Palih boraca',
         heroText: 'Мягкий борт с подпалинами, томаты San Marzano, fior di latte и свежий базилик. Печём под заказ: оставайтесь у нас за мраморным столиком или закажите доставку.',
-        ctaMenu: 'Открыть меню', ctaBook: 'Забронировать', ctaDelivery: 'Заказать доставку',
+        ctaMenu: 'Открыть меню', ctaBook: 'Забронировать стол',
+        delSite: 'Заказать на сайте', cartBtn: 'Заказ', cartTitle: 'Ваш заказ', cartEmpty: 'Заказ пока пуст.', total: 'Итого', checkout: 'Оформить заказ', back: 'Назад к заказу', modeDelivery: 'Доставка', modePickup: 'Самовывоз', fName: 'Имя', fPhone: 'Телефон', fAddr: 'Адрес доставки', fAddrPh: 'Улица, дом, этаж', fTime: 'Когда', fTimePh: 'Как можно скорее', fComment: 'Комментарий', fCommentPh: 'Домофон, сдача, пожелания…', sendOrder: 'Отправить заказ в WhatsApp', orderNote: 'Откроется WhatsApp с готовым заказом. Мы подтвердим каждый заказ сообщением.', errReq: 'Укажите имя и телефон.', errAddr: 'Укажите адрес доставки.', errMin: 'Доставка доступна при заказе от 10 €.', formHead: 'Данные для заказа', size: 'см', ctaDelivery: 'Заказать доставку',
         bookTitle: 'Бронь столика', bookName: 'Имя', bookDate: 'Дата', bookTime: 'Время', bookGuests: 'Гостей', bookSend: 'Написать в WhatsApp', bookNote: 'Откроется WhatsApp с готовым сообщением.',
-        menuTitle: 'Меню', menuHint: 'Нажмите на раздел, чтобы раскрыть его',
+        menuTitle: 'Меню', menuHint: 'Откройте раздел и нажмите +, чтобы добавить в заказ',
         galleryTitle: 'Прямо из печи',
         delTitle: 'Доставка каждый день, 13:00–21:00',
-        delText: 'Позвоните — и мы привезём пиццу горячей прямо к двери. Доставка при заказе от 10 €.',
-        delGlovo: 'Заказать в Glovo',
+        delText: 'Соберите заказ в меню и отправьте его прямо с сайта — или просто позвоните. Доставка при заказе от 10 €.',
         visitTitle: 'Приходите в гости',
         lblAddress: 'Адрес', address: 'Palih boraca 28, Тиват 85320, Черногория',
         lblHours: 'Часы работы', hours: 'Каждый день 10:00 – 23:00', hoursDel: 'Доставка 13:00 – 21:00',
@@ -364,13 +463,13 @@ class Component extends DCLogic {
         heroKicker: 'Prava napolitanska pica u Tivtu',
         heroTitle: 'Komad Napulja u ulici Palih boraca',
         heroText: 'Mekana ivica sa mjehurićima, San Marzano paradajz, fior di latte i svježi bosiljak. Pečemo po narudžbini: uživajte kod nas za mermernim stolom ili naručite dostavu.',
-        ctaMenu: 'Otvori meni', ctaBook: 'Rezerviši', ctaDelivery: 'Naruči dostavu',
+        ctaMenu: 'Otvori meni', ctaBook: 'Rezerviši sto',
+        delSite: 'Naruči na sajtu', cartBtn: 'Narudžbina', cartTitle: 'Vaša narudžbina', cartEmpty: 'Narudžbina je prazna.', total: 'Ukupno', checkout: 'Završi narudžbinu', back: 'Nazad na narudžbinu', modeDelivery: 'Dostava', modePickup: 'Preuzimanje', fName: 'Ime', fPhone: 'Telefon', fAddr: 'Adresa za dostavu', fAddrPh: 'Ulica, broj, sprat', fTime: 'Kada', fTimePh: 'Što prije', fComment: 'Napomena', fCommentPh: 'Interfon, kusur, želje…', sendOrder: 'Pošalji narudžbinu na WhatsApp', orderNote: 'Otvara se WhatsApp sa spremnom narudžbinom. Svaku narudžbinu potvrđujemo porukom.', errReq: 'Unesite ime i telefon.', errAddr: 'Unesite adresu za dostavu.', errMin: 'Dostava je dostupna za narudžbine od 10 €.', formHead: 'Podaci za narudžbinu', size: 'cm', ctaDelivery: 'Naruči dostavu',
         bookTitle: 'Rezervacija stola', bookName: 'Ime', bookDate: 'Datum', bookTime: 'Vrijeme', bookGuests: 'Gostiju', bookSend: 'Pošalji na WhatsApp', bookNote: 'Otvara se WhatsApp sa spremnom porukom.',
-        menuTitle: 'Meni', menuHint: 'Dodirnite kategoriju da je otvorite',
+        menuTitle: 'Meni', menuHint: 'Otvorite kategoriju i dodirnite + da dodate u narudžbinu',
         galleryTitle: 'Pravo iz peći',
         delTitle: 'Dostava svaki dan, 13:00–21:00',
-        delText: 'Pozovite nas i donijećemo vam toplu picu na vrata. Dostava za sve narudžbine veće od 10 €.',
-        delGlovo: 'Naruči preko Glovo',
+        delText: 'Izaberite iz menija i pošaljite narudžbinu sa sajta — ili nas samo pozovite. Dostava za narudžbine veće od 10 €.',
         visitTitle: 'Svratite',
         lblAddress: 'Adresa', address: 'Palih boraca 28, Tivat 85320, Crna Gora',
         lblHours: 'Radno vrijeme', hours: 'Svaki dan 10:00 – 23:00', hoursDel: 'Dostava 13:00 – 21:00',
@@ -381,13 +480,13 @@ class Component extends DCLogic {
         heroKicker: 'Vera pizza napoletana a Tivat',
         heroTitle: 'Un pezzo di Napoli in Palih boraca',
         heroText: 'Cornicione morbido e leopardato, pomodoro San Marzano, fior di latte e basilico fresco. La sforniamo al momento: gustala da noi a un tavolo di marmo o ordinala a domicilio.',
-        ctaMenu: 'Apri il menù', ctaBook: 'Prenota', ctaDelivery: 'Ordina a domicilio',
+        ctaMenu: 'Apri il menù', ctaBook: 'Prenota un tavolo',
+        delSite: 'Ordina sul sito', cartBtn: 'Ordine', cartTitle: 'Il tuo ordine', cartEmpty: 'L\u2019ordine è vuoto.', total: 'Totale', checkout: 'Completa l\u2019ordine', back: 'Torna all\u2019ordine', modeDelivery: 'Consegna', modePickup: 'Ritiro', fName: 'Nome', fPhone: 'Telefono', fAddr: 'Indirizzo di consegna', fAddrPh: 'Via, numero, piano', fTime: 'Quando', fTimePh: 'Il prima possibile', fComment: 'Note', fCommentPh: 'Citofono, resto, richieste…', sendOrder: 'Invia l\u2019ordine su WhatsApp', orderNote: 'Si apre WhatsApp con l\u2019ordine pronto. Confermiamo ogni ordine con un messaggio.', errReq: 'Inserisci nome e telefono.', errAddr: 'Inserisci l\u2019indirizzo di consegna.', errMin: 'La consegna è disponibile per ordini da 10 €.', formHead: 'Dati per l\u2019ordine', size: 'cm', ctaDelivery: 'Ordina a domicilio',
         bookTitle: 'Prenota un tavolo', bookName: 'Nome', bookDate: 'Data', bookTime: 'Ora', bookGuests: 'Persone', bookSend: 'Scrivi su WhatsApp', bookNote: 'Si apre WhatsApp con il messaggio già pronto.',
-        menuTitle: 'Menù', menuHint: 'Tocca una sezione per aprirla',
+        menuTitle: 'Menù', menuHint: 'Apri una sezione e tocca + per aggiungere all\u2019ordine',
         galleryTitle: 'Appena sfornate',
         delTitle: 'Consegna ogni giorno, 13:00–21:00',
-        delText: 'Chiamaci e ti portiamo la pizza ancora calda a casa. Consegna per ordini superiori a 10 €.',
-        delGlovo: 'Ordina su Glovo',
+        delText: 'Scegli dal menù e invia l\u2019ordine dal sito, oppure chiamaci. Consegna per ordini superiori a 10 €.',
         visitTitle: 'Vieni a trovarci',
         lblAddress: 'Indirizzo', address: 'Palih boraca 28, Tivat 85320, Montenegro',
         lblHours: 'Orari', hours: 'Tutti i giorni 10:00 – 23:00', hoursDel: 'Consegna 13:00 – 21:00',
@@ -489,6 +588,18 @@ class Component extends DCLogic {
       }
     ];
     var open = this.state.open;
+    var st = this.state, cart = st.cart || {}, tt = T[lang];
+    var num = function (p) { var m = /([0-9]+[.,][0-9]+|[0-9]+)/.exec(p || ''); return m ? parseFloat(m[1].replace(',', '.')) : 0; };
+    var eur = function (v) { return '€' + v.toFixed(2); };
+    var addTo = function (key) { var c2 = Object.assign({}, self.state.cart); c2[key] = (c2[key] || 0) + 1; self.setState({ cart: c2, err: '' }); };
+    var lookup = {};
+    cats.forEach(function (c, ci) {
+      c.items.forEach(function (it, ii) {
+        if (!it.priced) return;
+        if (c.sizes && it.p1 && it.p1 !== '—') lookup[ci + '-' + ii + '-1'] = { name: it.name, sub: '25 ' + tt.size, price: num(it.p1) };
+        lookup[ci + '-' + ii + '-2'] = { name: it.name, sub: c.sizes ? '35 ' + tt.size : (it.weight || ''), price: num(it.p2) };
+      });
+    });
     var catsOut = cats.map(function (c, i) {
       var isOpen = open === i;
       return Object.assign({}, c, {
@@ -497,6 +608,18 @@ class Component extends DCLogic {
         expanded: isOpen ? 'true' : 'false',
         rot: isOpen ? '45deg' : '0deg', rows: isOpen ? '1fr' : '0fr', op: isOpen ? '1' : '0', ty: isOpen ? '0px' : '-10px', vis: isOpen ? 'visible' : 'hidden', delay: isOpen ? '0.12s' : '0s', visDelay: isOpen ? '0s' : '0.5s', hidden: isOpen ? 'false' : 'true',
         footnote: c.footnote || '',
+        items: c.items.map(function (it, ii) {
+          var k1 = i + '-' + ii + '-1', k2 = i + '-' + ii + '-2', q1 = cart[k1] || 0, q2 = cart[k2] || 0;
+          var has1 = !!lookup[k1];
+          return Object.assign({}, it, {
+            has1: has1, no1: c.sizes && !has1,
+            p1: it.p1, p2: it.p2,
+            m1: q1 ? String(q1) : '+', m2: q2 ? String(q2) : '+',
+            b1: q1 ? '#4f9a5c' : '#b5332a', b2: q2 ? '#4f9a5c' : '#b5332a',
+            lbl1: '+ ' + it.name + ' 25 ' + tt.size, lbl2: '+ ' + it.name + (c.sizes ? ' 35 ' + tt.size : ''),
+            add1: function () { addTo(k1); }, add2: function () { addTo(k2); }
+          });
+        }),
         count: c.items.length + ' ' + tr('items', 'поз.', 'stavki', 'voci'),
         toggle: function () { self.setState({ open: isOpen ? -1 : i }); }
       });
@@ -505,6 +628,53 @@ class Component extends DCLogic {
       var on = p[0] === lang;
       return { code: p[1], pressed: on ? 'true' : 'false', bg: on ? '#f1ede3' : 'transparent', fg: on ? '#1b1d1c' : '#f1ede3', pick: function () { self.setState({ lang: p[0] }); } };
     });
+    var keys = Object.keys(cart).filter(function (k) { return cart[k] > 0 && lookup[k]; });
+    var count = 0, total = 0;
+    var lines = keys.map(function (k) {
+      var L0 = lookup[k], q = cart[k]; count += q; total += q * L0.price;
+      var setQ = function (d) { var c2 = Object.assign({}, self.state.cart); c2[k] = Math.max(0, (c2[k] || 0) + d); if (!c2[k]) delete c2[k]; self.setState({ cart: c2, err: '' }); };
+      return { name: L0.name, sub: L0.sub + ' · ' + eur(L0.price), qty: String(q), sum: eur(q * L0.price), inc: function () { setQ(1); }, dec: function () { setQ(-1); } };
+    });
+    var isDel = st.mode !== 'pickup';
+    var sendOrder = function (e) {
+      var b = e && (e.currentTarget || e.target);
+      var box = (b && b.closest && b.closest('.ck')) || document.querySelector('.ck');
+      var v = function (n) { var el = box && box.querySelector('[name=' + n + ']'); return el ? String(el.value || '').trim() : ''; };
+      if (!v('oname') || !v('ophone')) { self.setState({ err: tt.errReq }); return; }
+      if (isDel && !v('oaddr')) { self.setState({ err: tt.errAddr }); return; }
+      if (isDel && total < 10) { self.setState({ err: tt.errMin }); return; }
+      var M = {
+        en: ['Hello! New order from the website', 'Delivery', 'Pickup', 'Name', 'Phone', 'Address', 'When', 'Comment', 'Total'],
+        ru: ['Здравствуйте! Новый заказ с сайта', 'Доставка', 'Самовывоз', 'Имя', 'Телефон', 'Адрес', 'Когда', 'Комментарий', 'Итого'],
+        me: ['Zdravo! Nova narudžbina sa sajta', 'Dostava', 'Preuzimanje', 'Ime', 'Telefon', 'Adresa', 'Kada', 'Napomena', 'Ukupno'],
+        it: ['Buongiorno! Nuovo ordine dal sito', 'Consegna', 'Ritiro', 'Nome', 'Telefono', 'Indirizzo', 'Quando', 'Note', 'Totale']
+      }[lang];
+      var out = [M[0] + ' (' + (isDel ? M[1] : M[2]) + ')', ''];
+      keys.forEach(function (k) { var L0 = lookup[k], q = cart[k]; out.push(q + ' × ' + L0.name + (L0.sub ? ' (' + L0.sub + ')' : '') + ' — ' + eur(q * L0.price)); });
+      out.push('', M[8] + ': ' + eur(total), '', M[3] + ': ' + v('oname'), M[4] + ': ' + v('ophone'));
+      if (isDel) out.push(M[5] + ': ' + v('oaddr'));
+      out.push(M[6] + ': ' + (v('otime') || tt.fTimePh));
+      if (v('ocomment')) out.push(M[7] + ': ' + v('ocomment'));
+      if (self.state.err) self.setState({ err: '' });
+      var a = document.createElement('a');
+      a.href = 'https://wa.me/38268767089?text=' + encodeURIComponent(out.join('\n')); a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    };
+    var cartVals = {
+      cartCount: String(count), cartTotal: eur(total), lines: lines,
+      cartBar: count > 0 && !st.cartOpen && !st.bookOpen, cartOpen: st.cartOpen, cartEmpty: count === 0, cartFull: count > 0,
+      stepCart: st.step !== 'form', stepForm: st.step === 'form', cartHead: st.step === 'form' ? tt.formHead : tt.cartTitle,
+      isDelivery: isDel ? 'true' : 'false', isPickup: isDel ? 'false' : 'true', needAddr: isDel,
+      bgDel: isDel ? '#f1ede3' : 'transparent', fgDel: isDel ? '#1b1d1c' : '#f1ede3', bgPick: isDel ? 'transparent' : '#f1ede3', fgPick: isDel ? '#f1ede3' : '#1b1d1c',
+      orderErr: st.err || '',
+      openCart: function () { self.setState({ cartOpen: true, step: 'cart', err: '' }); },
+      closeCart: function () { self.setState({ cartOpen: false, err: '' }); },
+      goForm: function () { self.setState({ step: 'form', err: '' }); },
+      goCart: function () { self.setState({ step: 'cart', err: '' }); },
+      setDelivery: function () { self.setState({ mode: 'delivery', err: '' }); },
+      setPickup: function () { self.setState({ mode: 'pickup', err: '' }); },
+      sendOrder: sendOrder
+    };
     var openBook = function () { self.setState({ bookOpen: true }); };
     var closeBook = function () { self.setState({ bookOpen: false }); };
     var sendWA = function (e) {
@@ -529,7 +699,7 @@ class Component extends DCLogic {
       a.href = url; a.target = '_blank'; a.rel = 'noopener';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
     };
-    return { t: T[lang], cats: catsOut, langs: langs, bookOpen: this.state.bookOpen, openBook: openBook, closeBook: closeBook, sendWA: sendWA };
+    return Object.assign({ t: T[lang], cats: catsOut, langs: langs, bookOpen: this.state.bookOpen, openBook: openBook, closeBook: closeBook, sendWA: sendWA }, cartVals);
   }
 }
 </script>
