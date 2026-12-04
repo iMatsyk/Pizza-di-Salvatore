@@ -16,7 +16,7 @@ a{color:#f1ede3}a:hover{color:#e8c547}
 @media (max-width: 640px){
 .it-row{flex-wrap:wrap}
 .it-pr{width:100%}
-.szh{width:104px!important}
+.szh{width:150px!important}
 .cat-t{font-size:32px!important;line-height:1!important}
 .cat-n{display:none}
 .cbar{top:10px!important;right:12px!important}
@@ -150,8 +150,8 @@ div[aria-hidden="true"]>span{display:none!important}
 <div style="padding: 4px 24px 22px; border-top: 1px dashed rgba(241,237,227,0.3); opacity: {{c.op}}; transform: translateY({{c.ty}}); visibility: {{c.vis}}; transition: opacity 0.35s ease {{c.delay}}, transform 0.45s ease {{c.delay}}, visibility 0s linear {{c.visDelay}}">
 <sc-if value="{{c.sizes}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; justify-content: flex-end; gap: 0; padding: 12px 0 4px; font-family: 'Caveat', cursive; font-size: 20px; color: #e8c547">
-<span class="szh" style="width: 112px; text-align: center">25 cm</span>
-<span class="szh" style="width: 112px; text-align: center">35 cm</span>
+<span class="szh" style="width: 150px; padding-left: 46px; text-align: center">25 cm</span>
+<span class="szh" style="width: 150px; padding-left: 46px; text-align: center">35 cm</span>
 </div>
 </sc-if>
 <sc-for list="{{c.items}}" as="it" hint-placeholder-count="4">
@@ -167,19 +167,29 @@ div[aria-hidden="true"]>span{display:none!important}
 <div class="it-pr" style="flex: none; display: flex; align-items: center; justify-content: flex-end; padding-top: 2px">
 <sc-if value="{{c.sizes}}" hint-placeholder-val="{{true}}">
 <sc-if value="{{it.has1}}" hint-placeholder-val="{{true}}">
-<button type="button" onClick="{{it.add1}}" aria-label="{{it.lbl1}}" style="min-width: 104px; height: 42px; margin-left: 8px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px 0 12px; border: 1.5px solid rgba(241,237,227,0.55); border-radius: 999px; background: transparent; color: #f1ede3; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; line-height: 1; cursor: pointer">
+<div class="szg" style="width: 150px; display: flex; align-items: center; justify-content: flex-end">
+<sc-if value="{{it.q1}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{it.dec1}}" aria-label="{{it.dlbl1}}" style="flex: none; width: 34px; height: 34px; margin-right: 6px; border-radius: 50%; border: 1.5px solid rgba(241,237,227,0.6); background: transparent; color: #f1ede3; font-family: '1unito', sans-serif; font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer">−</button>
+</sc-if>
+<button type="button" onClick="{{it.add1}}" aria-label="{{it.lbl1}}" style="min-width: 104px; height: 42px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px 0 12px; border: 1.5px solid rgba(241,237,227,0.55); border-radius: 999px; background: transparent; color: #f1ede3; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; line-height: 1; cursor: pointer">
 <span>{{it.p1}}</span>
 <span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{it.b1}}; color: #fff7e8; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800">{{it.m1}}</span>
 </button>
+</div>
 </sc-if>
 <sc-if value="{{it.no1}}" hint-placeholder-val="{{false}}">
-<span style="width: 104px; margin-left: 8px; text-align: center; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; color: #8f8a80">—</span>
+<div class="szg" style="width: 150px; display: flex; justify-content: flex-end"><span style="width: 104px; text-align: center; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; color: #8f8a80">—</span></div>
 </sc-if>
 </sc-if>
-<button type="button" onClick="{{it.add2}}" aria-label="{{it.lbl2}}" style="min-width: 104px; height: 42px; margin-left: 8px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px 0 12px; border: 1.5px solid rgba(241,237,227,0.55); border-radius: 999px; background: transparent; color: #f1ede3; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; line-height: 1; cursor: pointer">
+<div class="szg" style="width: 150px; display: flex; align-items: center; justify-content: flex-end">
+<sc-if value="{{it.q2}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{it.dec2}}" aria-label="{{it.dlbl2}}" style="flex: none; width: 34px; height: 34px; margin-right: 6px; border-radius: 50%; border: 1.5px solid rgba(241,237,227,0.6); background: transparent; color: #f1ede3; font-family: '2unito', sans-serif; font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer">−</button>
+</sc-if>
+<button type="button" onClick="{{it.add2}}" aria-label="{{it.lbl2}}" style="min-width: 104px; height: 42px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px 0 12px; border: 1.5px solid rgba(241,237,227,0.55); border-radius: 999px; background: transparent; color: #f1ede3; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 27px; line-height: 1; cursor: pointer">
 <span>{{it.p2}}</span>
 <span style="flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{it.b2}}; color: #fff7e8; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800">{{it.m2}}</span>
 </button>
+</div>
 </div>
 </sc-if>
 </div>
@@ -597,6 +607,7 @@ class Component extends DCLogic {
     var num = function (p) { var m = /([0-9]+[.,][0-9]+|[0-9]+)/.exec(p || ''); return m ? parseFloat(m[1].replace(',', '.')) : 0; };
     var eur = function (v) { return '€' + v.toFixed(2); };
     var addTo = function (key) { var c2 = Object.assign({}, self.state.cart); c2[key] = (c2[key] || 0) + 1; self.setState({ cart: c2, err: '' }); };
+    var decFrom = function (key) { var c2 = Object.assign({}, self.state.cart); c2[key] = Math.max(0, (c2[key] || 0) - 1); if (!c2[key]) delete c2[key]; self.setState({ cart: c2, err: '' }); };
     var lookup = {};
     cats.forEach(function (c, ci) {
       c.items.forEach(function (it, ii) {
@@ -622,7 +633,10 @@ class Component extends DCLogic {
             m1: q1 ? String(q1) : '+', m2: q2 ? String(q2) : '+',
             b1: q1 ? '#4f9a5c' : '#b5332a', b2: q2 ? '#4f9a5c' : '#b5332a',
             lbl1: '+ ' + it.name + ' 25 ' + tt.size, lbl2: '+ ' + it.name + (c.sizes ? ' 35 ' + tt.size : ''),
-            add1: function () { addTo(k1); }, add2: function () { addTo(k2); }
+            add1: function () { addTo(k1); }, add2: function () { addTo(k2); },
+            q1: q1 > 0, q2: q2 > 0,
+            dlbl1: '− ' + it.name + ' 25 ' + tt.size, dlbl2: '− ' + it.name + (c.sizes ? ' 35 ' + tt.size : ''),
+            dec1: function () { decFrom(k1); }, dec2: function () { decFrom(k2); }
           });
         }),
         count: c.items.length + ' ' + tr('items', 'поз.', 'stavki', 'voci'),
